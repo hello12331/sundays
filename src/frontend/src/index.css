@@ -1,0 +1,415 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Inter";
+  src: url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap");
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --font-display: Cormorant Garamond, serif;
+    --font-body: Inter, sans-serif;
+    --font-mono: JetBrains Mono, monospace;
+    --radius: 0.5rem;
+
+    --background: 0.96 0.012 80;
+    --foreground: 0.18 0.03 145;
+    --card: 0.975 0.008 80;
+    --card-foreground: 0.18 0.03 145;
+    --popover: 0.975 0.008 80;
+    --popover-foreground: 0.18 0.03 145;
+
+    --primary: 0.67 0.09 70;
+    --primary-foreground: 0.18 0.03 145;
+
+    --secondary: 0.91 0.015 80;
+    --secondary-foreground: 0.25 0.025 55;
+    --muted: 0.91 0.015 80;
+    --muted-foreground: 0.45 0.03 55;
+
+    --accent: 0.67 0.09 70;
+    --accent-foreground: 0.18 0.03 145;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.88 0.01 80;
+    --input: 0.95 0.008 80;
+    --ring: 0.67 0.09 70;
+
+    --chart-1: 0.65 0.22 40;
+    --chart-2: 0.6 0.12 185;
+    --chart-3: 0.4 0.07 227;
+    --chart-4: 0.83 0.19 84;
+    --chart-5: 0.77 0.19 70;
+
+    --sidebar: 0.98 0 0;
+    --sidebar-foreground: 0.15 0 0;
+    --sidebar-primary: 0.52 0.19 264;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.9 0 0;
+    --sidebar-accent-foreground: 0.25 0 0;
+    --sidebar-border: 0.88 0 0;
+    --sidebar-ring: 0.52 0.19 264;
+
+    --spacing-2xl: 3rem;
+    --spacing-3xl: 4rem;
+    --spacing-lg: 1.5rem;
+    --spacing-md: 1rem;
+    --spacing-sm: 0.5rem;
+    --spacing-xl: 2rem;
+    --spacing-xs: 0.25rem;
+  }
+
+  .dark {
+    --background: 0.06 0.02 270;
+    --foreground: 0.98 0.01 60;
+    --card: 0.12 0.02 270;
+    --card-foreground: 0.98 0.01 60;
+    --popover: 0.1 0.02 270;
+    --popover-foreground: 0.98 0.01 60;
+
+    --primary: 0.52 0.18 50;
+    --primary-foreground: 0.06 0.02 270;
+
+    --secondary: 0.14 0 0;
+    --secondary-foreground: 0.85 0 0;
+    --muted: 0.2 0 0;
+    --muted-foreground: 0.6 0 0;
+
+    --accent: 0.52 0.18 50;
+    --accent-foreground: 0.06 0.02 270;
+
+    --destructive: 0.65 0.19 22;
+    --destructive-foreground: 0.08 0 0;
+
+    --border: 0.18 0.01 270;
+    --input: 0.14 0.01 270;
+    --ring: 0.52 0.18 50;
+
+    --chart-1: 0.52 0.18 50;
+    --chart-2: 0.7 0.17 162;
+    --chart-3: 0.77 0.19 70;
+    --chart-4: 0.63 0.27 304;
+    --chart-5: 0.65 0.25 16;
+
+    --sidebar: 0.1 0 0;
+    --sidebar-foreground: 0.95 0 0;
+    --sidebar-primary: 0.52 0.19 264;
+    --sidebar-primary-foreground: 0.08 0 0;
+    --sidebar-accent: 0.2 0 0;
+    --sidebar-accent-foreground: 0.85 0 0;
+    --sidebar-border: 0.18 0 0;
+    --sidebar-ring: 0.52 0.19 264;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .parchment-bg {
+    background: #06110d;
+  }
+  .parchment-card {
+    background: #0a1511;
+    border: 1px solid rgba(200, 165, 91, 0.25);
+  }
+  /* ornate borders removed */
+
+  .btn-gold-glossy {
+    background: oklch(var(--gold-primary));
+    color: oklch(var(--green-luxury-dark));
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 8px 20px oklch(var(--gold-primary) / 0.25), inset 0 1px 0
+      oklch(var(--gold-primary) / 0.5);
+    border: 1px solid oklch(var(--gold-hover) / 0.6);
+  }
+  .btn-gold-glossy:hover {
+    background: oklch(var(--gold-hover));
+    box-shadow: 0 12px 28px oklch(var(--gold-primary) / 0.35), inset 0 1px 0
+      oklch(var(--gold-hover) / 0.7);
+    transform: translateY(-2px);
+  }
+  .btn-gold-glossy:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 12px oklch(var(--gold-primary) / 0.25), inset 0 1px 0
+      oklch(var(--gold-hover) / 0.6);
+  }
+
+  .section-craft {
+    background: linear-gradient(
+      135deg,
+      oklch(var(--green-luxury-dark)) 0%,
+      oklch(var(--green-luxury-light)) 100%
+    );
+    position: relative;
+    overflow: hidden;
+  }
+  .section-craft::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    background: oklch(var(--gold-primary) / 0.05);
+    border-radius: 50%;
+    filter: blur(100px);
+    z-index: 0;
+  }
+  .section-craft::after {
+    content: "";
+    position: absolute;
+    bottom: -20%;
+    left: -5%;
+    width: 500px;
+    height: 500px;
+    background: oklch(var(--gold-primary) / 0.03);
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: 0;
+  }
+
+  .craft-content {
+    position: relative;
+    z-index: 1;
+    color: oklch(var(--cream-light));
+    text-align: center;
+  }
+
+  .spacing-tight {
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md);
+  }
+
+  .spacing-luxury {
+    gap: var(--spacing-lg);
+    padding: var(--spacing-xl);
+  }
+}
+
+.glass {
+  @apply backdrop-blur-md bg-white/80 border border-white/20;
+}
+
+.glass-card {
+  @apply backdrop-blur-md bg-white/95 border border-white/30 rounded-xl shadow-lg shadow-black/5;
+}
+
+.shadow-soft {
+  @apply shadow-sm shadow-black/5 dark:shadow-black/20;
+}
+
+@theme {
+  --cream-light: 0.98 0.01 60;
+  --cream-muted: 0.85 0.01 60;
+  --gold-hover: 0.7 0.1 70;
+  --gold-primary: 0.67 0.09 70;
+  --green-luxury-dark: 0.06 0.02 270;
+  --green-luxury-light: 0.12 0.02 270;
+}
+
+/* ── WhatsApp floating button ── */
+.whatsapp-wrapper {
+  position: fixed;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  right: 20px;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.whatsapp-tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(6, 17, 13, 0.92);
+  border: 1px solid rgba(200, 165, 91, 0.3);
+  color: #f4eee6;
+  font-family: "Inter", sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  padding: 6px 12px;
+  border-radius: 20px;
+  white-space: nowrap;
+  pointer-events: none;
+  max-width: 160px;
+  right: auto;
+}
+
+.whatsapp-btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #25d366;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4), 0 2px 8px rgba(0, 0, 0, 0.25);
+  transition: background 0.2s, box-shadow 0.2s;
+  text-decoration: none;
+  animation: whatsapp-bounce 2.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.whatsapp-btn:hover {
+  animation-play-state: paused;
+  background: #20bd5c;
+  box-shadow: 0 6px 24px rgba(37, 211, 102, 0.5), 0 3px 10px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes whatsapp-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-8px);
+  }
+  60% {
+    transform: translateY(-4px);
+  }
+}
+
+@media (hover: none) {
+  .whatsapp-btn {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-btn {
+    animation: none;
+  }
+}
+
+/* ── Scroll reveal utility ── */
+.section-reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+
+.section-reveal.section-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Global Box Sizing & Overflow Fix ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100vw;
+}
+
+/* ── Mobile Global Fixes ── */
+@media (max-width: 768px) {
+  section,
+  .section-reveal {
+    max-width: 100%;
+    overflow-x: hidden;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+
+  /* Navbar mobile height */
+  nav {
+    height: auto !important;
+    min-height: 60px;
+    max-height: 72px;
+  }
+
+  /* Product cards */
+  .product-card img {
+    object-fit: cover;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+
+  /* Cart drawer mobile */
+  .cart-drawer-panel {
+    width: 100vw !important;
+    max-width: 100vw;
+  }
+
+  /* WhatsApp button mobile sizing handled in dedicated 480px breakpoint */
+
+  /* Buttons touch targets */
+  button,
+  a {
+    min-height: 48px;
+  }
+
+  /* Typography */
+  h1,
+  h2,
+  h3 {
+    line-height: 1.15 !important;
+  }
+  p,
+  span,
+  div {
+    line-height: 1.6 !important;
+  }
+
+  /* Section spacing — skip hero to avoid empty gap above content */
+  section:not(#hero) {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+  #hero {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    min-height: 60vh !important;
+  }
+
+  /* Prevent horizontal scroll globally */
+  body {
+    overflow-x: hidden;
+  }
+}
+
+@media (max-width: 480px) {
+  .whatsapp-wrapper {
+    right: 16px;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+  }
+  .whatsapp-btn {
+    width: 44px;
+    height: 44px;
+  }
+  .whatsapp-btn svg {
+    width: 24px;
+    height: 24px;
+  }
+}

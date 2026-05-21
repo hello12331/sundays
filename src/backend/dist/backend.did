@@ -1,0 +1,529 @@
+type WebsiteContent = 
+ record {
+   aboutContent: text;
+   brandStory: text;
+   contactSection: text;
+   deliveryNotes: text;
+   footerDescription: text;
+   founderSection: text;
+   heroHeading: text;
+   heroSubtitle: text;
+   missionText: text;
+   supportText: text;
+   trackOrderText: text;
+ };
+type StatusEntry = 
+ record {
+   description: text;
+   status: text;
+   timestamp: int;
+ };
+type SocialLinks = 
+ record {
+   facebook: opt SocialLink;
+   instagram: opt SocialLink;
+   pinterest: opt SocialLink;
+   threads: opt SocialLink;
+   twitter: opt SocialLink;
+   youtube: opt SocialLink;
+ };
+type SocialLink = 
+ record {
+   enabled: bool;
+   openInNewTab: bool;
+   url: text;
+ };
+type SettingsInput = 
+ record {
+   contactEmail: text;
+   contactPhone: text;
+   seoDesc: text;
+   seoKeywords: text;
+   seoTitle: text;
+   sessionTimeout: nat;
+   storeAddress: text;
+   storeName: text;
+ };
+type Settings = 
+ record {
+   adminPasswordHash: text;
+   contactEmail: text;
+   contactPhone: text;
+   seoDesc: text;
+   seoKeywords: text;
+   seoTitle: text;
+   sessionTimeout: nat;
+   storeAddress: text;
+   storeName: text;
+ };
+type SeoSettings = 
+ record {
+   copyrightText: text;
+   keywords: text;
+   metaDescription: text;
+   metaTitle: text;
+   ogImage: text;
+   socialSharingImage: text;
+ };
+type Review = 
+ record {
+   adminReply: text;
+   createdAt: int;
+   customerId: nat;
+   customerName: text;
+   id: nat;
+   images: vec text;
+   isVerifiedPurchase: bool;
+   productId: nat;
+   productName: text;
+   profileImage: opt text;
+   rating: nat;
+   reviewText: text;
+   status: text;
+ };
+type Result_5 = 
+ variant {
+   err: text;
+   ok: text;
+ };
+type Result_4 = 
+ variant {
+   err: text;
+   ok;
+ };
+type Result_3 = 
+ variant {
+   err: text;
+   ok: bool;
+ };
+type Result_2 = 
+ variant {
+   err: text;
+   ok: OrderTrackingResult;
+ };
+type Result_1 = 
+ variant {
+   err: text;
+   ok: ContentSettings;
+ };
+type Result = 
+ variant {
+   err: text;
+   ok: Pincode;
+ };
+type ProductInput = 
+ record {
+   basePrice: float64;
+   categoryId: nat;
+   description: text;
+   featuredImage: text;
+   gst: float64;
+   images: vec text;
+   isActive: bool;
+   isFeatured: bool;
+   lowStockThreshold: nat;
+   maxQty: nat;
+   minQty: nat;
+   name: text;
+   packVariants: opt vec PackVariant;
+   "reserved": nat;
+   salePrice: float64;
+   secondImage: opt text;
+   seoDesc: text;
+   seoKeywords: vec text;
+   seoTitle: text;
+   shippingEstimate: float64;
+   slug: text;
+   stock: nat;
+   tags: vec text;
+   variants: text;
+   weight: float64;
+ };
+type Product = 
+ record {
+   basePrice: float64;
+   categoryId: nat;
+   createdAt: int;
+   description: text;
+   featuredImage: text;
+   gst: float64;
+   id: nat;
+   images: vec text;
+   isActive: bool;
+   isFeatured: bool;
+   lowStockThreshold: nat;
+   maxQty: nat;
+   minQty: nat;
+   name: text;
+   packVariants: vec PackVariant;
+   "reserved": nat;
+   salePrice: float64;
+   secondImage: opt text;
+   seoDesc: text;
+   seoKeywords: vec text;
+   seoTitle: text;
+   shippingEstimate: float64;
+   slug: text;
+   stock: nat;
+   tags: vec text;
+   variants: text;
+   weight: float64;
+ };
+type PincodeInput = 
+ record {
+   area: text;
+   city: text;
+   code: text;
+   deliveryCharge: nat;
+   isActive: bool;
+   zone: text;
+ };
+type Pincode = 
+ record {
+   area: text;
+   city: text;
+   code: text;
+   createdAt: int;
+   deliveryCharge: nat;
+   id: nat;
+   isActive: bool;
+   zone: text;
+ };
+type PackVariant = 
+ record {
+   compareAtPrice: opt nat;
+   id: text;
+   isEnabled: bool;
+   name: text;
+   price: nat;
+   stock: nat;
+ };
+type OrderTrackingResult = 
+ record {
+   customerName: text;
+   orderId: text;
+   orderNumber: text;
+   status: text;
+   statusHistory: vec StatusEntry;
+ };
+type OrderItem = 
+ record {
+   price: float64;
+   productId: nat;
+   productName: text;
+   qty: nat;
+ };
+type OrderInput = 
+ record {
+   billingAddress: text;
+   couponCode: text;
+   couponDiscount: float64;
+   customerEmail: text;
+   customerId: nat;
+   customerName: text;
+   customerNotes: text;
+   customerPhone: text;
+   deliveryPincode: text;
+   items: vec OrderItem;
+   paymentMethod: text;
+   paymentStatus: text;
+   shippingAddress: text;
+   shippingCharge: float64;
+   subtotal: float64;
+   totalAmount: float64;
+ };
+type Order = 
+ record {
+   adminNotes: text;
+   billingAddress: text;
+   couponCode: text;
+   couponDiscount: float64;
+   createdAt: int;
+   customerEmail: text;
+   customerId: nat;
+   customerName: text;
+   customerNotes: text;
+   customerPhone: text;
+   deliveryPincode: text;
+   id: nat;
+   items: vec OrderItem;
+   orderNumber: nat;
+   orderStatus: text;
+   paymentMethod: text;
+   paymentStatus: text;
+   shippingAddress: text;
+   shippingCharge: float64;
+   subtotal: float64;
+   totalAmount: float64;
+ };
+type Notification = 
+ record {
+   createdAt: int;
+   id: nat;
+   isRead: bool;
+   message: text;
+   notifType: text;
+   title: text;
+ };
+type InvoiceItem = 
+ record {
+   productName: text;
+   qty: nat;
+   total: float64;
+   unitPrice: float64;
+ };
+type Invoice = 
+ record {
+   billingAddress: text;
+   brandName: text;
+   brandTagline: text;
+   couponCode: text;
+   couponDiscount: float64;
+   customerEmail: text;
+   customerName: text;
+   customerPhone: text;
+   deliveryAddress: text;
+   deliveryCharge: float64;
+   finalTotal: float64;
+   invoiceDate: int;
+   items: vec InvoiceItem;
+   orderId: nat;
+   orderNumber: nat;
+   paymentMethod: text;
+   paymentStatus: text;
+   subtotal: float64;
+ };
+type FooterPage = 
+ record {
+   content: text;
+   id: text;
+   published: bool;
+   slug: text;
+   title: text;
+   updatedAt: int;
+ };
+type Customer = 
+ record {
+   addresses: vec text;
+   createdAt: int;
+   email: text;
+   id: nat;
+   name: text;
+   notes: text;
+   phone: text;
+   status: text;
+ };
+type CouponInput = 
+ record {
+   code: text;
+   couponCategory: text;
+   couponType: text;
+   expiryDate: int;
+   freeDelivery: opt bool;
+   isActive: bool;
+   maxDiscount: float64;
+   minOrderValue: float64;
+   minSubtotal: opt nat;
+   pincodes: opt vec text;
+   startDate: int;
+   usageLimit: nat;
+   value: float64;
+ };
+type Coupon = 
+ record {
+   code: text;
+   couponCategory: text;
+   couponType: text;
+   createdAt: int;
+   expiryDate: int;
+   freeDelivery: opt bool;
+   id: nat;
+   isActive: bool;
+   maxDiscount: float64;
+   minOrderValue: float64;
+   minSubtotal: opt nat;
+   pincodes: opt vec text;
+   startDate: int;
+   usageLimit: nat;
+   usedCount: nat;
+   value: float64;
+ };
+type ContentSettingsInput = 
+ record {
+   address: opt text;
+   businessHours: opt text;
+   deliveryLocations: opt text;
+   footerPages: opt vec FooterPage;
+   phone: opt text;
+   seo: opt SeoSettings;
+   siteName: opt text;
+   socialLinks: opt SocialLinks;
+   supportAvailabilityText: opt text;
+   supportEmail: opt text;
+   websiteContent: opt WebsiteContent;
+   whatsappBulkMessage: opt text;
+   whatsappDefaultMessage: opt text;
+   whatsappEnabled: opt bool;
+   whatsappNumber: opt text;
+   whatsappOrderMessage: opt text;
+   whatsappSupportMessage: opt text;
+ };
+type ContentSettings = 
+ record {
+   address: text;
+   businessHours: text;
+   deliveryLocations: text;
+   footerPages: vec FooterPage;
+   phone: text;
+   seo: SeoSettings;
+   siteName: text;
+   socialLinks: SocialLinks;
+   supportAvailabilityText: text;
+   supportEmail: text;
+   updatedAt: int;
+   websiteContent: WebsiteContent;
+   whatsappBulkMessage: text;
+   whatsappDefaultMessage: text;
+   whatsappEnabled: bool;
+   whatsappNumber: text;
+   whatsappOrderMessage: text;
+   whatsappSupportMessage: text;
+ };
+type CategoryInput = 
+ record {
+   image: text;
+   isActive: bool;
+   name: text;
+   seoDesc: text;
+   seoTitle: text;
+   slug: text;
+   sortOrder: nat;
+ };
+type Category = 
+ record {
+   createdAt: int;
+   id: nat;
+   image: text;
+   isActive: bool;
+   name: text;
+   seoDesc: text;
+   seoTitle: text;
+   slug: text;
+   sortOrder: nat;
+ };
+type AnalyticsData = 
+ record {
+   conversionRate: float64;
+   lowStockProducts: nat;
+   pendingOrders: nat;
+   returningCustomers: nat;
+   totalCategories: nat;
+   totalCoupons: nat;
+   totalCustomers: nat;
+   totalOrders: nat;
+   totalProducts: nat;
+   totalRevenue: float64;
+   totalReviews: nat;
+ };
+type ActivityLog = 
+ record {
+   action: text;
+   admin: text;
+   details: text;
+   id: nat;
+   timestamp: int;
+ };
+service : {
+  addAdminReply: (id: nat, reply: text) -> (opt Review);
+  adminLogin: (email: text, password: text) -> (Result_5);
+  applyCouponUsage: (code: text) -> (bool);
+  changeAdminPassword: (oldPassword: text, newPassword: text) -> (Result_4);
+  createCategory: (c: CategoryInput) -> (Category);
+  createCoupon: (c: CouponInput) -> (Coupon);
+  createNotification: (notifType: text, title: text, message: text) ->
+   (Notification);
+  createOrder: (o: OrderInput) -> (Order);
+  createPincode: (input: PincodeInput) -> (Result);
+  createProduct: (p: ProductInput) -> (Product);
+  createPublicOrder: (o: OrderInput) -> (Order);
+  deleteCategory: (id: nat) -> (bool);
+  deleteCoupon: (id: nat) -> (bool);
+  deleteNotification: (id: nat) -> (bool);
+  deleteOrder: (id: nat) -> (bool);
+  deletePincode: (id: nat) -> (Result_3);
+  deleteProduct: (id: nat) -> (bool);
+  deleteReview: (id: nat) -> (bool);
+  getActivityLogs: () -> (vec ActivityLog) query;
+  getAnalyticsSummary: () -> (AnalyticsData) query;
+  getApprovedReviews: () -> (vec Review) query;
+  getCategories: () -> (vec Category) query;
+  getCategoryPerformance: () ->
+   (vec
+     record {
+       categoryId: nat;
+       categoryName: text;
+       orderCount: nat;
+       revenue: float64;
+     }) query;
+  getContentSettings: () -> (ContentSettings) query;
+  getCoupons: () -> (vec Coupon) query;
+  getCustomer: (id: nat) -> (opt Customer) query;
+  getCustomers: () -> (vec Customer) query;
+  getDeliveryCharge: (code: text) -> (opt nat) query;
+  getInvoice: (orderId: nat) -> (opt Invoice) query;
+  getNotifications: () -> (vec Notification) query;
+  getOrder: (id: nat) -> (opt Order) query;
+  getOrderByNumber: (orderNumber: nat) -> (opt Order) query;
+  getOrders: (statusFilter: opt text, paymentStatusFilter: opt text,
+   searchQuery: opt text, startDate: opt int, endDate: opt int, page:
+   opt nat, pageSize: opt nat) -> (vec Order) query;
+  getPincodes: () -> (vec Pincode) query;
+  getProduct: (id: nat) -> (opt Product) query;
+  getProducts: () -> (vec Product) query;
+  getPublicCategories: () -> (vec Category) query;
+  getPublicProducts: () -> (vec Product) query;
+  getReviews: () -> (vec Review) query;
+  getSettings: () -> (Settings) query;
+  getTopProducts: () ->
+   (vec
+     record {
+       orderCount: nat;
+       productId: nat;
+       productName: text;
+       revenue: float64;
+     }) query;
+  getUnreadNotificationCount: () -> (nat) query;
+  initSeedData: () -> (bool);
+  markAllNotificationsRead: () -> (bool);
+  markNotificationRead: (id: nat) -> (bool);
+  reorderCategory: (id: nat, direction: text) -> (bool);
+  submitPublicReview: (customerName: text, productId: nat, productName: 
+   text, rating: nat, reviewText: text, images: vec text, profileImage:
+   opt text) -> (Review);
+  toggleCoupon: (id: nat) -> (opt Coupon);
+  togglePincode: (id: nat, isActive: bool) -> (Result);
+  trackOrder: (orderId: text, email: opt text, phone: opt text) ->
+   (Result_2) query;
+  updateCategory: (id: nat, c: CategoryInput) -> (opt Category);
+  updateContentSettings: (input: ContentSettingsInput) -> (Result_1);
+  updateCoupon: (id: nat, c: CouponInput) -> (opt Coupon);
+  updateCustomerNotes: (id: nat, notes: text) -> (opt Customer);
+  updateCustomerStatus: (id: nat, status: text) -> (opt Customer);
+  updateOrderNotes: (id: nat, adminNotes: text) -> (opt Order);
+  updateOrderStatus: (id: nat, status: text) -> (opt Order);
+  updatePincode: (id: nat, input: PincodeInput) -> (Result);
+  updateProduct: (id: nat, p: ProductInput) -> (opt Product);
+  updateReviewProfileImage: (id: nat, profileImage: opt text) -> (opt Review);
+  updateReviewStatus: (id: nat, status: text) -> (opt Review);
+  updateSettings: (s: SettingsInput) -> (Settings);
+  validateCouponCode: (code: text, orderTotal: float64, subtotal: float64,
+   pincode: text) -> (opt float64) query;
+  validatePincode: (code: text) -> (bool) query;
+  validatePincodeWithZone: (code: text, subtotal: nat) ->
+   (record {
+      deliveryCharge: nat;
+      isFreeDelivery: bool;
+      valid: bool;
+      zone: text;
+    }) query;
+}

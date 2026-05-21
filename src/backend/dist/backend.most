@@ -1,0 +1,306 @@
+// Version: 1.0.0
+type ActivityLog__812009276 =
+  {action : Text; admin : Text; details : Text; id : Nat; timestamp : Int};
+type Admin__502605672 =
+  {
+    activityLogs : [Text];
+    email : Text;
+    id : Nat;
+    lastLogin : Int;
+    passwordHash : Text;
+    role : Text
+  };
+type Category__951250105 =
+  {
+    createdAt : Int;
+    id : Nat;
+    image : Text;
+    isActive : Bool;
+    name : Text;
+    seoDesc : Text;
+    seoTitle : Text;
+    slug : Text;
+    sortOrder : Nat
+  };
+type ContentSettings__963655429 =
+  {
+    address : Text;
+    businessHours : Text;
+    deliveryLocations : Text;
+    footerPages : [FooterPage__571764083];
+    phone : Text;
+    seo : SeoSettings__115286746;
+    siteName : Text;
+    socialLinks : SocialLinks__666314053;
+    supportAvailabilityText : Text;
+    supportEmail : Text;
+    updatedAt : Int;
+    websiteContent : WebsiteContent__896492023;
+    whatsappBulkMessage : Text;
+    whatsappDefaultMessage : Text;
+    whatsappEnabled : Bool;
+    whatsappNumber : Text;
+    whatsappOrderMessage : Text;
+    whatsappSupportMessage : Text
+  };
+type Coupon__463451622 =
+  {
+    code : Text;
+    couponCategory : Text;
+    couponType : Text;
+    createdAt : Int;
+    expiryDate : Int;
+    freeDelivery : ?Bool;
+    id : Nat;
+    isActive : Bool;
+    maxDiscount : Float;
+    minOrderValue : Float;
+    minSubtotal : ?Nat;
+    pincodes : ?[Text];
+    startDate : Int;
+    usageLimit : Nat;
+    usedCount : Nat;
+    value : Float
+  };
+type Customer__371255735 =
+  {
+    addresses : [Text];
+    createdAt : Int;
+    email : Text;
+    id : Nat;
+    name : Text;
+    notes : Text;
+    phone : Text;
+    status : Text
+  };
+type FooterPage__571764083 =
+  {
+    content : Text;
+    id : Text;
+    published : Bool;
+    slug : Text;
+    title : Text;
+    updatedAt : Int
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Notification__766161334 =
+  {
+    createdAt : Int;
+    id : Nat;
+    isRead : Bool;
+    message : Text;
+    notifType : Text;
+    title : Text
+  };
+type OrderItem__970180480 =
+  {price : Float; productId : Nat; productName : Text; qty : Nat};
+type Order__720360493 =
+  {
+    adminNotes : Text;
+    billingAddress : Text;
+    couponCode : Text;
+    couponDiscount : Float;
+    createdAt : Int;
+    customerEmail : Text;
+    customerId : Nat;
+    customerName : Text;
+    customerNotes : Text;
+    customerPhone : Text;
+    deliveryPincode : Text;
+    id : Nat;
+    items : [OrderItem__970180480];
+    orderNumber : Nat;
+    orderStatus : Text;
+    paymentMethod : Text;
+    paymentStatus : Text;
+    shippingAddress : Text;
+    shippingCharge : Float;
+    subtotal : Float;
+    totalAmount : Float
+  };
+type PackVariant__900448374 =
+  {
+    compareAtPrice : ?Nat;
+    id : Text;
+    isEnabled : Bool;
+    name : Text;
+    price : Nat;
+    stock : Nat
+  };
+type Pincode__1071680870 =
+  {
+    area : Text;
+    city : Text;
+    code : Text;
+    createdAt : Int;
+    deliveryCharge : Nat;
+    id : Nat;
+    isActive : Bool;
+    zone : Text
+  };
+type Product__247116600 =
+  {
+    basePrice : Float;
+    categoryId : Nat;
+    createdAt : Int;
+    description : Text;
+    featuredImage : Text;
+    gst : Float;
+    id : Nat;
+    images : [Text];
+    isActive : Bool;
+    isFeatured : Bool;
+    lowStockThreshold : Nat;
+    maxQty : Nat;
+    minQty : Nat;
+    name : Text;
+    packVariants : [PackVariant__900448374];
+    reserved : Nat;
+    salePrice : Float;
+    secondImage : ?Text;
+    seoDesc : Text;
+    seoKeywords : [Text];
+    seoTitle : Text;
+    shippingEstimate : Float;
+    slug : Text;
+    stock : Nat;
+    tags : [Text];
+    variants : Text;
+    weight : Float
+  };
+type Review__1059295586 =
+  {
+    adminReply : Text;
+    createdAt : Int;
+    customerId : Nat;
+    customerName : Text;
+    id : Nat;
+    images : [Text];
+    isVerifiedPurchase : Bool;
+    productId : Nat;
+    productName : Text;
+    profileImage : ?Text;
+    rating : Nat;
+    reviewText : Text;
+    status : Text
+  };
+type SeoSettings__115286746 =
+  {
+    copyrightText : Text;
+    keywords : Text;
+    metaDescription : Text;
+    metaTitle : Text;
+    ogImage : Text;
+    socialSharingImage : Text
+  };
+type Settings__549620903 =
+  {
+    adminPasswordHash : Text;
+    contactEmail : Text;
+    contactPhone : Text;
+    seoDesc : Text;
+    seoKeywords : Text;
+    seoTitle : Text;
+    sessionTimeout : Nat;
+    storeAddress : Text;
+    storeName : Text
+  };
+type SocialLink__698988189 =
+  {enabled : Bool; openInNewTab : Bool; url : Text};
+type SocialLinks__666314053 =
+  {
+    facebook : ?SocialLink__698988189;
+    instagram : ?SocialLink__698988189;
+    pinterest : ?SocialLink__698988189;
+    threads : ?SocialLink__698988189;
+    twitter : ?SocialLink__698988189;
+    youtube : ?SocialLink__698988189
+  };
+type WebsiteContent__896492023 =
+  {
+    aboutContent : Text;
+    brandStory : Text;
+    contactSection : Text;
+    deliveryNotes : Text;
+    footerDescription : Text;
+    founderSection : Text;
+    heroHeading : Text;
+    heroSubtitle : Text;
+    missionText : Text;
+    supportText : Text;
+    trackOrderText : Text
+  };
+actor {
+  stable activityLogs :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ActivityLog__812009276]];
+      var elementIndex : Nat__490723111
+    };
+  stable adminState : {var nextLogId : Nat};
+  stable admins :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Admin__502605672]];
+      var elementIndex : Nat__490723111
+    };
+  stable categories :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Category__951250105]];
+      var elementIndex : Nat__490723111
+    };
+  stable contentSettingsState : {var data : ContentSettings__963655429};
+  stable couponState : {var nextCouponId : Nat};
+  stable coupons :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Coupon__463451622]];
+      var elementIndex : Nat__490723111
+    };
+  stable customers :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Customer__371255735]];
+      var elementIndex : Nat__490723111
+    };
+  stable notifState : {var nextNotifId : Nat};
+  stable notifications :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Notification__766161334]];
+      var elementIndex : Nat__490723111
+    };
+  stable orderState :
+    {var nextCustomerId : Nat; var nextOrderId : Nat; var orderCounter : Nat};
+  stable orders :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Order__720360493]];
+      var elementIndex : Nat__490723111
+    };
+  stable pincodeState : {var nextPincodeId : Nat};
+  stable pincodes :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Pincode__1071680870]];
+      var elementIndex : Nat__490723111
+    };
+  stable productState : {var nextCategoryId : Nat; var nextProductId : Nat};
+  stable products :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Product__247116600]];
+      var elementIndex : Nat__490723111
+    };
+  stable reviewState : {var nextReviewId : Nat};
+  stable reviews :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Review__1059295586]];
+      var elementIndex : Nat__490723111
+    };
+  stable seeded : {var done : Bool};
+  stable settingsState : {var data : Settings__549620903}
+};
